@@ -1,0 +1,6 @@
+Clave supabase: aP9hNxeWOfiBli7i
+
+TOKEN: bdab30805dadff40609ce1215af3de61ba6db15317124d33cebd336e2b0d393a
+HASH:  98869d035240caf3ebd6dc247de48db99195dd52ce3d9bd0ff9795858fc03c82
+
+
