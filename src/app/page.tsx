@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import ZonaCard from "@/components/ZonaCard";
 import Encabezado from "@/components/Encabezado";
 import { obtenerEstado } from "@/lib/datos";
+import ActualizarSolo from "@/components/ActualizarSolo";
 
 async function Panel() {
   const estado = await obtenerEstado();
@@ -40,6 +41,7 @@ export default function Home() {
           }
         >
           <Panel />
+        <ActualizarSolo cadaSeg={15} />
         </Suspense>
       </div>
     </main>

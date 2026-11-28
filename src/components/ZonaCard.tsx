@@ -56,6 +56,7 @@ export default function ZonaCard({ zona }: { zona: Zona }) {
       </dl>
 
       <ControlZona
+  key={zona.modo}
   zonaId={zona.zonaId}
   modoInicial={zona.modo}
   tiempoMaxMin={zona.tiempoMaxMin}
