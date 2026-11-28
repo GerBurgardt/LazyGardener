@@ -41,7 +41,7 @@ export default function Home() {
           }
         >
           <Panel />
-        <ActualizarSolo cadaSeg={15} />
+        <ActualizarSolo cadaSeg={30} />
         </Suspense>
       </div>
     </main>
