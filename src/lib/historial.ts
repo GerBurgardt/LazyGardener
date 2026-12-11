@@ -17,7 +17,7 @@ const TZ = "America/Argentina/Buenos_Aires";
 const fmtHora = new Intl.DateTimeFormat("es-AR", {
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
   timeZone: TZ,
 });
 const fmtFechaHora = new Intl.DateTimeFormat("es-AR", {
@@ -25,7 +25,7 @@ const fmtFechaHora = new Intl.DateTimeFormat("es-AR", {
   month: "2-digit",
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
   timeZone: TZ,
 });
 

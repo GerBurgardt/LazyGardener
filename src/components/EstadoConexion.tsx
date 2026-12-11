@@ -3,11 +3,20 @@ interface Props {
   ultimaComunicacion: string;
 }
 
+const formato = new Intl.DateTimeFormat("es-AR", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+  timeZone: "America/Argentina/Buenos_Aires",
+});
+
 export default function EstadoConexion({ online, ultimaComunicacion }: Props) {
   const fecha = ultimaComunicacion
-    ? new Date(ultimaComunicacion).toLocaleString("es-AR", {
-        timeZone: "America/Argentina/Buenos_Aires",
-      })
+    ? formato.format(new Date(ultimaComunicacion))
     : "sin datos todavía";
 
   return (
