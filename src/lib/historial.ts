@@ -7,7 +7,7 @@ export interface PuntoHumedad {
 }
 
 export interface Riego {
-  zona: number;
+  nombreZona: string;
   inicio: string;
   duracion: string;
   origen: string;
@@ -34,10 +34,13 @@ export async function obtenerHistorial(horas = 24) {
 
   const { data: zonas, error: errZonas } = await supabase
     .from("zonas")
-    .select("numero, umbral_bajo, umbral_alto")
+    .select("numero, nombre, umbral_bajo, umbral_alto")
     .order("numero");
   if (errZonas) console.error("zonas:", errZonas.message);
   if (!zonas || zonas.length === 0) return null;
+
+  const nombres: Record<number, string> = {};
+  for (const z of zonas) nombres[z.numero] = z.nombre;
 
   // promedios por franja de 30 minutos, calculados en la base
   const { data: filas, error: errHist } = await supabase.rpc("historial_humedad", {
@@ -64,7 +67,7 @@ export async function obtenerHistorial(horas = 24) {
 
   const { data: filasRiegos, error: errRiegos } = await supabase
     .from("riegos")
-    .select("inicio, fin, origen, zonas ( numero )")
+    .select("inicio, fin, origen, zonas ( numero, nombre )")
     .order("inicio", { ascending: false })
     .limit(8);
   if (errRiegos) console.error("riegos:", errRiegos.message);
@@ -76,7 +79,7 @@ export async function obtenerHistorial(horas = 24) {
       ? Math.max(1, Math.round((new Date(r.fin).getTime() - inicio.getTime()) / 60000))
       : null;
     return {
-      zona: z?.numero ?? 0,
+      nombreZona: z?.nombre ?? "Zona",
       inicio: fmtFechaHora.format(inicio),
       duracion: minutos === null ? "en curso" : `${minutos} min`,
       origen: r.origen === "manual" ? "Manual" : "Programado",
@@ -88,5 +91,7 @@ export async function obtenerHistorial(horas = 24) {
     riegos,
     umbralBajo: zonas[0].umbral_bajo as number,
     umbralAlto: zonas[0].umbral_alto as number,
+    nombre1: nombres[1] ?? "Zona 1",
+    nombre2: nombres[2] ?? "Zona 2",
   };
 }

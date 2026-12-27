@@ -22,14 +22,36 @@ export default function ZonaCard({ zona }: { zona: Zona }) {
         </span>
       </div>
 
-      <p data-tope-enredadera className="mt-4 text-4xl font-bold">{zona.humedadPct}%</p>
+      <div className="mt-4 rounded-xl bg-green-50 px-4 py-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-green-700">
+          Riega a las
+        </p>
+        {zona.programas.length > 0 ? (
+          <ul className="mt-1 space-y-1">
+            {zona.programas.map((p) => (
+              <li key={p.hora} className="flex items-baseline gap-2">
+                <span className="text-3xl font-bold tabular-nums text-green-900">
+                  {p.hora}
+                </span>
+                <span className="text-sm text-green-800">{p.min} min</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-1 text-sm text-gray-500">Sin horarios cargados</p>
+        )}
+      </div>
+
+      <p data-tope-enredadera className="mt-5 text-2xl font-semibold">
+        {zona.humedadPct}%
+      </p>
       <p className="text-sm text-gray-500">Humedad del suelo</p>
       <p className={`mt-2 text-sm font-semibold ${texto.color}`}>
         {texto.titulo}{" "}
         <span className="font-normal text-gray-400">· {texto.detalle}</span>
       </p>
 
-      <div className="relative mt-4 h-3 rounded-full bg-gray-100">
+      <div className="relative mt-3 h-3 rounded-full bg-gray-100">
         <div
           className="h-3 rounded-full bg-green-500"
           style={{ width: `${zona.humedadPct}%` }}
@@ -37,18 +59,6 @@ export default function ZonaCard({ zona }: { zona: Zona }) {
       </div>
 
       <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
-        <dt className="text-gray-500">Riega a las</dt>
-        <dd className="text-right font-medium">
-          {zona.programas.length > 0 ? (
-            zona.programas.map((p) => (
-              <span key={p.hora} className="block">
-                {p.hora} · {p.min} min
-              </span>
-            ))
-          ) : (
-            <span className="font-normal text-gray-400">sin horarios</span>
-          )}
-        </dd>
         <dt className="text-gray-500">Lectura cruda</dt>
         <dd className="text-right font-medium">{zona.lecturaCruda}</dd>
       </dl>

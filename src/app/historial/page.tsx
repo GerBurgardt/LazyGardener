@@ -19,14 +19,16 @@ async function Contenido() {
       <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-semibold">Humedad, últimas 24 horas</h2>
         <p className="mb-4 text-xs text-gray-400">
-          Línea roja: umbral bajo ({historial.umbralBajo}%). Línea azul: umbral alto (
-          {historial.umbralAlto}%).
+          Línea roja: tierra seca por debajo de {historial.umbralBajo}%. Línea azul:
+          tierra húmeda por encima de {historial.umbralAlto}%. Solo informativo.
         </p>
         {historial.puntos.length > 0 ? (
           <GraficoHumedad
             datos={historial.puntos}
             umbralBajo={historial.umbralBajo}
             umbralAlto={historial.umbralAlto}
+            nombre1={historial.nombre1}
+            nombre2={historial.nombre2}
           />
         ) : (
           <p className="text-sm text-gray-500">
@@ -50,7 +52,7 @@ async function Contenido() {
             <tbody>
               {historial.riegos.map((r, i) => (
                 <tr key={i} className="border-t border-gray-100">
-                  <td className="py-2">Zona {r.zona}</td>
+                  <td className="py-2">{r.nombreZona}</td>
                   <td className="py-2">{r.inicio}</td>
                   <td className="py-2">{r.origen}</td>
                   <td className="py-2 text-right">{r.duracion}</td>

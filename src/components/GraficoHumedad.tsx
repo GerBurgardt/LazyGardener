@@ -17,9 +17,17 @@ interface Props {
   datos: PuntoHumedad[];
   umbralBajo: number;
   umbralAlto: number;
+  nombre1: string;
+  nombre2: string;
 }
 
-export default function GraficoHumedad({ datos, umbralBajo, umbralAlto }: Props) {
+export default function GraficoHumedad({
+  datos,
+  umbralBajo,
+  umbralAlto,
+  nombre1,
+  nombre2,
+}: Props) {
   return (
     <div className="h-72 w-full">
       <ResponsiveContainer width="100%" height="100%">
@@ -34,7 +42,7 @@ export default function GraficoHumedad({ datos, umbralBajo, umbralAlto }: Props)
           <Line
             type="monotone"
             dataKey="zona1"
-            name="Zona 1"
+            name={nombre1}
             unit="%"
             stroke="#16a34a"
             strokeWidth={2}
@@ -43,7 +51,7 @@ export default function GraficoHumedad({ datos, umbralBajo, umbralAlto }: Props)
           <Line
             type="monotone"
             dataKey="zona2"
-            name="Zona 2"
+            name={nombre2}
             unit="%"
             stroke="#d97706"
             strokeWidth={2}
