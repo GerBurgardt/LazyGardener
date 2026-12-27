@@ -1,9 +1,11 @@
 import { createClient } from "@/lib/supabase/server";
 import { ConfigZona } from "./configuracion";
-import { EstadoDispositivo, Modo, OrdenWeb, Zona } from "./tipos";
+import { EstadoDispositivo, Modo, OrdenWeb, ProgramaRiego, Zona } from "./tipos";
 
 const MINUTOS_ONLINE = 5; // si no hubo comunicación en este tiempo, figura sin conexión
 const MINUTOS_ORDEN_RECIENTE = 15;
+
+const hhmm = (valor: unknown) => String(valor).slice(0, 5);
 
 export async function obtenerEstado(): Promise<EstadoDispositivo | null> {
   const supabase = await createClient();
@@ -18,7 +20,10 @@ export async function obtenerEstado(): Promise<EstadoDispositivo | null> {
 
   const { data: filas, error: errZonas } = await supabase
     .from("zonas")
-    .select("id, numero, nombre, modo, seco, umbral_bajo, umbral_alto, tiempo_max_min")
+    .select(
+      "id, numero, nombre, modo, seco, umbral_bajo, umbral_alto, tiempo_max_min, " +
+        "riego1_activo, riego1_hora, riego1_min, riego2_activo, riego2_hora, riego2_min"
+    )
     .eq("dispositivo_id", dispositivo.id)
     .order("numero");
   if (errZonas) console.error("zonas:", errZonas.message);
@@ -57,6 +62,13 @@ export async function obtenerEstado(): Promise<EstadoDispositivo | null> {
           }
         : null;
 
+      const programas: ProgramaRiego[] = [
+        z.riego1_activo ? { hora: hhmm(z.riego1_hora), min: z.riego1_min } : null,
+        z.riego2_activo ? { hora: hhmm(z.riego2_hora), min: z.riego2_min } : null,
+      ]
+        .filter((p): p is ProgramaRiego => p !== null)
+        .sort((a, b) => a.hora.localeCompare(b.hora));
+
       return {
         zonaId: z.id,
         id: z.numero as 1 | 2,
@@ -68,6 +80,7 @@ export async function obtenerEstado(): Promise<EstadoDispositivo | null> {
         umbralBajo: z.umbral_bajo,
         umbralAlto: z.umbral_alto,
         tiempoMaxMin: z.tiempo_max_min,
+        programas,
         orden,
       };
     })
@@ -85,7 +98,10 @@ export async function obtenerConfig(): Promise<ConfigZona[] | null> {
 
   const { data, error } = await supabase
     .from("zonas")
-    .select("id, numero, nombre, seco, humedo, umbral_bajo, umbral_alto, tiempo_max_min")
+    .select(
+      "id, numero, nombre, seco, humedo, umbral_bajo, umbral_alto, tiempo_max_min, " +
+        "riego1_activo, riego1_hora, riego1_min, riego2_activo, riego2_hora, riego2_min"
+    )
     .order("numero");
   if (error) console.error("zonas:", error.message);
   if (!data || data.length === 0) return null;
@@ -99,5 +115,11 @@ export async function obtenerConfig(): Promise<ConfigZona[] | null> {
     umbralBajo: z.umbral_bajo,
     umbralAlto: z.umbral_alto,
     tiempoMaxMin: z.tiempo_max_min,
+    riego1Activo: z.riego1_activo,
+    riego1Hora: hhmm(z.riego1_hora),
+    riego1Min: z.riego1_min,
+    riego2Activo: z.riego2_activo,
+    riego2Hora: hhmm(z.riego2_hora),
+    riego2Min: z.riego2_min,
   }));
 }

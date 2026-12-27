@@ -79,7 +79,7 @@ export async function obtenerHistorial(horas = 24) {
       zona: z?.numero ?? 0,
       inicio: fmtFechaHora.format(inicio),
       duracion: minutos === null ? "en curso" : `${minutos} min`,
-      origen: r.origen === "manual" ? "Manual" : "Automático",
+      origen: r.origen === "manual" ? "Manual" : "Programado",
     };
   });
 

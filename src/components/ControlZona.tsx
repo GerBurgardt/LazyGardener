@@ -231,7 +231,7 @@ export default function ControlZona({
 
       {modo === "automatico" && (
         <p className="text-sm text-gray-500">
-          El dispositivo riega solo según los umbrales de humedad.
+          El dispositivo riega solo según los horarios programados.
         </p>
       )}
 

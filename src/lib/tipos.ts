@@ -10,6 +10,11 @@ export interface OrdenWeb {
   confirmadaEn: string | null;
 }
 
+export interface ProgramaRiego {
+  hora: string; // "HH:MM" en 24 horas
+  min: number;
+}
+
 export interface Zona {
   zonaId: string; // identificador de la zona en la base
   id: 1 | 2;
@@ -21,6 +26,7 @@ export interface Zona {
   umbralBajo: number;
   umbralAlto: number;
   tiempoMaxMin: number;
+  programas: ProgramaRiego[]; // solo los horarios activos
   orden: OrdenWeb | null; // ultima orden reciente de la zona
 }
 

@@ -34,34 +34,32 @@ export default function ZonaCard({ zona }: { zona: Zona }) {
           className="h-3 rounded-full bg-green-500"
           style={{ width: `${zona.humedadPct}%` }}
         />
-        <div
-          className="absolute top-[-3px] h-[18px] w-0.5 bg-red-400"
-          style={{ left: `${zona.umbralBajo}%` }}
-          title="Umbral bajo"
-        />
-        <div
-          className="absolute top-[-3px] h-[18px] w-0.5 bg-blue-400"
-          style={{ left: `${zona.umbralAlto}%` }}
-          title="Umbral alto"
-        />
       </div>
 
       <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
-        <dt className="text-gray-500">Umbrales</dt>
+        <dt className="text-gray-500">Riega a las</dt>
         <dd className="text-right font-medium">
-          {zona.umbralBajo}% / {zona.umbralAlto}%
+          {zona.programas.length > 0 ? (
+            zona.programas.map((p) => (
+              <span key={p.hora} className="block">
+                {p.hora} · {p.min} min
+              </span>
+            ))
+          ) : (
+            <span className="font-normal text-gray-400">sin horarios</span>
+          )}
         </dd>
         <dt className="text-gray-500">Lectura cruda</dt>
         <dd className="text-right font-medium">{zona.lecturaCruda}</dd>
       </dl>
 
       <ControlZona
-  key={zona.modo}
-  zonaId={zona.zonaId}
-  modoInicial={zona.modo}
-  tiempoMaxMin={zona.tiempoMaxMin}
-  ordenInicial={zona.orden}
-/>
+        key={zona.modo}
+        zonaId={zona.zonaId}
+        modoInicial={zona.modo}
+        tiempoMaxMin={zona.tiempoMaxMin}
+        ordenInicial={zona.orden}
+      />
     </div>
   );
 }

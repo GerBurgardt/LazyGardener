@@ -9,11 +9,24 @@ export interface ConfigZona {
   umbralBajo: number;
   umbralAlto: number;
   tiempoMaxMin: number;
+  riego1Activo: boolean;
+  riego1Hora: string; // "HH:MM" en 24 horas
+  riego1Min: number;
+  riego2Activo: boolean;
+  riego2Hora: string;
+  riego2Min: number;
 }
 
 export type Errores = Partial<Record<keyof ConfigZona, string>>;
 
 const esEntero = (n: number) => Number.isInteger(n);
+
+const aMinutos = (hora: string): number => {
+  const m = /^(\d{2}):(\d{2})$/.exec(hora);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : NaN;
+};
+
+const HORA_MAX = 23 * 60 + 30; // 23:30
 
 export function validar(c: ConfigZona): Errores {
   const e: Errores = {};
@@ -34,6 +47,28 @@ export function validar(c: ConfigZona): Errores {
 
   if (!esEntero(c.tiempoMaxMin) || c.tiempoMaxMin < 1 || c.tiempoMaxMin > TIEMPO_MAX_RIEGO_MIN)
     e.tiempoMaxMin = `Número entero entre 1 y ${TIEMPO_MAX_RIEGO_MIN} minutos.`;
+
+  // horarios de riego
+  const topeDuracion = Math.min(
+    TIEMPO_MAX_RIEGO_MIN,
+    esEntero(c.tiempoMaxMin) && c.tiempoMaxMin >= 1 ? c.tiempoMaxMin : TIEMPO_MAX_RIEGO_MIN
+  );
+  const h1 = aMinutos(c.riego1Hora);
+  const h2 = aMinutos(c.riego2Hora);
+
+  if (!(h1 >= 0 && h1 <= HORA_MAX)) e.riego1Hora = "Hora entre 00:00 y 23:30.";
+  if (!(h2 >= 0 && h2 <= HORA_MAX)) e.riego2Hora = "Hora entre 00:00 y 23:30.";
+
+  if (!esEntero(c.riego1Min) || c.riego1Min < 1 || c.riego1Min > topeDuracion)
+    e.riego1Min = `Entre 1 y ${topeDuracion} minutos.`;
+  if (!esEntero(c.riego2Min) || c.riego2Min < 1 || c.riego2Min > topeDuracion)
+    e.riego2Min = `Entre 1 y ${topeDuracion} minutos.`;
+
+  if (c.riego1Activo && c.riego2Activo && !e.riego1Hora && !e.riego2Hora) {
+    const dif = Math.abs(h2 - h1);
+    if (Math.min(dif, 1440 - dif) < 60)
+      e.riego2Hora = "Tiene que haber al menos 1 hora entre los dos horarios.";
+  }
 
   return e;
 }
