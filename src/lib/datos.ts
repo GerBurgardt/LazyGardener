@@ -20,10 +20,7 @@ export async function obtenerEstado(): Promise<EstadoDispositivo | null> {
 
   const { data: filas, error: errZonas } = await supabase
     .from("zonas")
-    .select(
-      "id, numero, nombre, modo, seco, umbral_bajo, umbral_alto, tiempo_max_min, " +
-        "riego1_activo, riego1_hora, riego1_min, riego2_activo, riego2_hora, riego2_min"
-    )
+    .select("id, numero, nombre, modo, seco, umbral_bajo, umbral_alto, tiempo_max_min, riego1_activo, riego1_hora, riego1_min, riego2_activo, riego2_hora, riego2_min")
     .eq("dispositivo_id", dispositivo.id)
     .order("numero");
   if (errZonas) console.error("zonas:", errZonas.message);
@@ -98,10 +95,7 @@ export async function obtenerConfig(): Promise<ConfigZona[] | null> {
 
   const { data, error } = await supabase
     .from("zonas")
-    .select(
-      "id, numero, nombre, seco, humedo, umbral_bajo, umbral_alto, tiempo_max_min, " +
-        "riego1_activo, riego1_hora, riego1_min, riego2_activo, riego2_hora, riego2_min"
-    )
+    .select("id, numero, nombre, seco, humedo, umbral_bajo, umbral_alto, tiempo_max_min, riego1_activo, riego1_hora, riego1_min, riego2_activo, riego2_hora, riego2_min")
     .order("numero");
   if (error) console.error("zonas:", error.message);
   if (!data || data.length === 0) return null;
